@@ -1,0 +1,464 @@
+(function() {
+    const config = window.IPEC_SUPABASE;
+
+    if (!config ? .url || !config ? .anonKey) {
+        console.warn("Supabase nao configurado.");
+        return;
+    }
+
+    const restUrl = `${config.url}/rest/v1`;
+    const authUrl = `${config.url}/auth/v1`;
+    const storageUrl = `${config.url}/storage/v1`;
+
+    function headers(token, extra = {}) {
+        return {
+            apikey: config.anonKey,
+            Authorization: `Bearer ${token || config.anonKey}`,
+            "Content-Type": "application/json",
+            ...extra
+        };
+    }
+
+    async function request(path, options = {}, token = "") {
+        const response = await fetch(`${restUrl}/${path}`, {
+            ...options,
+            headers: headers(token, options.headers)
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || `Erro ${response.status} ao consultar Supabase.`);
+        }
+
+        if (response.status === 204) return null;
+        return response.json();
+    }
+
+    async function optionalRequest(path, fallback, token = "") {
+        try {
+            return await request(path, {}, token);
+        } catch (error) {
+            console.warn("Consulta opcional indisponivel no Supabase.", path, error);
+            return fallback;
+        }
+    }
+
+    function isMissingUnitColumn(error) {
+        return String(error ? .message || "").includes("unit_id");
+    }
+
+    function withoutUnitId(rows) {
+        return rows.map(({
+            unit_id,
+            ...row
+        }) => row);
+    }
+
+    function siteContentPath() {
+        return config.siteContentPath || "site-content/site-content.png";
+    }
+
+    function normalizeStoredSiteContent(content) {
+        if (!content || typeof content !== "object") {
+            return {
+                diarioObraConfig: null,
+                diarioObraMedia: [],
+                departamentos: []
+            };
+        }
+
+        const departments = Array.isArray(content.departamentos) ?
+            content.departamentos :
+            Array.isArray(content.departments) ?
+            content.departments :
+            [];
+        const diary = content.diarioObra || content.workDiary || null;
+        const media = Array.isArray(content.diarioObraMedia) ?
+            content.diarioObraMedia :
+            Array.isArray(diary ? .media) ?
+            diary.media :
+            [];
+
+        return {
+            diarioObraConfig: diary ? {
+                title: diary.title || "Novo templo IPEC Santa Luzia.",
+                subtitle: diary.subtitle || "Diario da Obra",
+                main_text: diary.main_text || diary.mainText || diary.text || "",
+                info_title: diary.info_title || "Status da obra",
+                info_text: diary.info_text || diary.currentStage || "",
+                message_title: diary.message_title || "Mensagem da lideranca",
+                message_text: diary.message_text || "",
+                financial_title: diary.financial_title || "Arrecadado ate agora",
+                financial_text: diary.financial_text || diary.accountability || diary.raisedAmount || "",
+                campaign_title: diary.campaign_title || "Campanha da obra",
+                campaign_text: diary.campaign_text || diary.nextSteps || "",
+                pix_key: diary.pix_key || diary.pix || "",
+                pix_receiver: diary.pix_receiver || "",
+                pix_bank: diary.pix_bank || "",
+                pix_qrcode_url: diary.pix_qrcode_url || content.pixQrUrl || "",
+                bi_title: diary.bi_title || "Arrecadado ate agora",
+                bi_description: diary.bi_description || "",
+                bi_url: diary.bi_url || content.biUrl || "",
+                bi_enabled: diary.bi_enabled === true || diary.bi_enabled === "true"
+            } : null,
+            diarioObraMedia: media.map((item, index) => ({
+                type: item.type || "photo",
+                title: item.title || "",
+                description: item.description || "",
+                image_url: item.image_url || item.image || "",
+                youtube_url: item.youtube_url || item.url || "",
+                thumbnail_url: item.thumbnail_url || "",
+                sort_order: item.sort_order || index + 1,
+                active: item.active !== false
+            })),
+            departamentos: departments.map((item, index) => ({
+                name: item.name || "",
+                description: item.description || "",
+                cover_image_url: item.cover_image_url || item.image || "",
+                sort_order: item.sort_order || index + 1,
+                active: item.active !== false
+            }))
+        };
+    }
+
+    async function getStoredSiteContent() {
+        const bucket = config.storageBucket || "boletins";
+        const response = await fetch(`${storageUrl}/object/public/${bucket}/${siteContentPath()}?v=${Date.now()}`);
+
+        if (!response.ok) {
+            return {
+                diarioObraConfig: null,
+                diarioObraMedia: [],
+                departamentos: []
+            };
+        }
+
+        try {
+            return normalizeStoredSiteContent(JSON.parse(await response.text()));
+        } catch {
+            return {
+                diarioObraConfig: null,
+                diarioObraMedia: [],
+                departamentos: []
+            };
+        }
+    }
+
+    async function uploadStoredSiteContent(content, token) {
+        const bucket = config.storageBucket || "boletins";
+        const response = await fetch(`${storageUrl}/object/${bucket}/${siteContentPath()}`, {
+            method: "POST",
+            headers: {
+                apikey: config.anonKey,
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "image/png",
+                "x-upsert": "true"
+            },
+            body: JSON.stringify(content)
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Nao foi possivel salvar o conteudo no Storage.");
+        }
+
+        return true;
+    }
+
+    async function signIn(email, password) {
+        const response = await fetch(`${authUrl}/token?grant_type=password`, {
+            method: "POST",
+            headers: headers(),
+            body: JSON.stringify({
+                email,
+                password
+            })
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || `Erro ${response.status} ao entrar no Supabase.`);
+        }
+
+        return response.json();
+    }
+
+    async function getProfile(userId, token) {
+        const profiles = await request(`profiles?id=eq.${userId}&select=*`, {}, token);
+        return profiles[0] || null;
+    }
+
+    async function getPublicData() {
+        try {
+            const [boletins, programacoes, diarioObraConfig, diarioObraMedia, departamentos, storedContent] = await Promise.all([
+                request("boletins?active=eq.true&select=*&order=unit_id.asc,sort_order.asc,created_at.desc"),
+                request("programacoes?active=eq.true&select=*&order=sort_order.asc,created_at.asc"),
+                optionalRequest("diario_obra_config?select=*&limit=1", []),
+                optionalRequest("diario_obra_media?active=eq.true&select=*&order=sort_order.asc,created_at.desc", []),
+                optionalRequest("departamentos?active=eq.true&select=*&order=sort_order.asc,created_at.asc", []),
+                getStoredSiteContent()
+            ]);
+
+            return {
+                boletins,
+                programacoes,
+                diarioObraConfig: diarioObraConfig[0] || storedContent.diarioObraConfig || null,
+                diarioObraMedia: diarioObraMedia.length ? diarioObraMedia : storedContent.diarioObraMedia,
+                departamentos: departamentos.length ? departamentos : storedContent.departamentos
+            };
+        } catch (error) {
+            if (!isMissingUnitColumn(error)) throw error;
+
+            const [boletins, programacoes, diarioObraConfig, diarioObraMedia, departamentos, storedContent] = await Promise.all([
+                request("boletins?active=eq.true&select=*&order=sort_order.asc,created_at.desc"),
+                request("programacoes?active=eq.true&select=*&order=sort_order.asc,created_at.asc"),
+                optionalRequest("diario_obra_config?select=*&limit=1", []),
+                optionalRequest("diario_obra_media?active=eq.true&select=*&order=sort_order.asc,created_at.desc", []),
+                optionalRequest("departamentos?active=eq.true&select=*&order=sort_order.asc,created_at.asc", []),
+                getStoredSiteContent()
+            ]);
+
+            return {
+                boletins,
+                programacoes,
+                diarioObraConfig: diarioObraConfig[0] || storedContent.diarioObraConfig || null,
+                diarioObraMedia: diarioObraMedia.length ? diarioObraMedia : storedContent.diarioObraMedia,
+                departamentos: departamentos.length ? departamentos : storedContent.departamentos
+            };
+        }
+    }
+
+    async function getAdminData(token) {
+        try {
+            const [boletins, programacoes, profiles, diarioObraConfig, diarioObraMedia, departamentos, storedContent] = await Promise.all([
+                request("boletins?select=*&order=unit_id.asc,sort_order.asc,created_at.desc", {}, token),
+                request("programacoes?select=*&order=sort_order.asc,created_at.asc", {}, token),
+                request("profiles?select=*&order=email.asc", {}, token),
+                optionalRequest("diario_obra_config?select=*&limit=1", [], token),
+                optionalRequest("diario_obra_media?select=*&order=sort_order.asc,created_at.desc", [], token),
+                optionalRequest("departamentos?select=*&order=sort_order.asc,created_at.asc", [], token),
+                getStoredSiteContent()
+            ]);
+
+            return {
+                boletins,
+                programacoes,
+                profiles,
+                diarioObraConfig: diarioObraConfig[0] || storedContent.diarioObraConfig || null,
+                diarioObraMedia: diarioObraMedia.length ? diarioObraMedia : storedContent.diarioObraMedia,
+                departamentos: departamentos.length ? departamentos : storedContent.departamentos
+            };
+        } catch (error) {
+            if (!isMissingUnitColumn(error)) throw error;
+
+            const [boletins, programacoes, profiles, diarioObraConfig, diarioObraMedia, departamentos, storedContent] = await Promise.all([
+                request("boletins?select=*&order=sort_order.asc,created_at.desc", {}, token),
+                request("programacoes?select=*&order=sort_order.asc,created_at.asc", {}, token),
+                request("profiles?select=*&order=email.asc", {}, token),
+                optionalRequest("diario_obra_config?select=*&limit=1", [], token),
+                optionalRequest("diario_obra_media?select=*&order=sort_order.asc,created_at.desc", [], token),
+                optionalRequest("departamentos?select=*&order=sort_order.asc,created_at.asc", [], token),
+                getStoredSiteContent()
+            ]);
+
+            return {
+                boletins,
+                programacoes,
+                profiles,
+                diarioObraConfig: diarioObraConfig[0] || storedContent.diarioObraConfig || null,
+                diarioObraMedia: diarioObraMedia.length ? diarioObraMedia : storedContent.diarioObraMedia,
+                departamentos: departamentos.length ? departamentos : storedContent.departamentos
+            };
+        }
+    }
+
+    async function upsertConfig(table, row, token) {
+        return request(table, {
+            method: "POST",
+            headers: {
+                Prefer: "resolution=merge-duplicates,return=representation"
+            },
+            body: JSON.stringify(row)
+        }, token);
+    }
+
+    async function replaceTable(table, rows, token, unitId = "") {
+        const deletePath = unitId ?
+            `${table}?unit_id=eq.${unitId}` :
+            `${table}?id=not.is.null`;
+
+        try {
+            await request(deletePath, {
+                method: "DELETE"
+            }, token);
+
+            if (!rows.length) return [];
+
+            return request(table, {
+                method: "POST",
+                headers: {
+                    Prefer: "return=representation"
+                },
+                body: JSON.stringify(rows)
+            }, token);
+        } catch (error) {
+            if (!isMissingUnitColumn(error)) throw error;
+
+            await request(`${table}?id=not.is.null`, {
+                method: "DELETE"
+            }, token);
+
+            if (!rows.length) return [];
+
+            return request(table, {
+                method: "POST",
+                headers: {
+                    Prefer: "return=representation"
+                },
+                body: JSON.stringify(withoutUnitId(rows))
+            }, token);
+        }
+    }
+
+    function safeStorageName(name) {
+        const cleaned = name
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-zA-Z0-9.-]+/g, "-")
+            .replace(/^-+|-+$/g, "")
+            .toLowerCase();
+
+        return cleaned || "cartaz.jpg";
+    }
+
+    async function uploadBulletinImage(file, token) {
+        const bucket = config.storageBucket || "boletins";
+        const path = `cartazes/${Date.now()}-${safeStorageName(file.name)}`;
+        const response = await fetch(`${storageUrl}/object/${bucket}/${path}`, {
+            method: "POST",
+            headers: {
+                apikey: config.anonKey,
+                Authorization: `Bearer ${token}`,
+                "Content-Type": file.type || "application/octet-stream",
+                "x-upsert": "true"
+            },
+            body: file
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Nao foi possivel enviar a imagem.");
+        }
+
+        return `${storageUrl}/object/public/${bucket}/${path}`;
+    }
+
+    async function uploadSiteImage(file, token, folder = "uploads") {
+        const primaryBucket = config.assetBucket || "site-assets";
+        const fallbackBucket = config.storageBucket || "boletins";
+        const path = `${folder}/${Date.now()}-${safeStorageName(file.name)}`;
+        let response = await fetch(`${storageUrl}/object/${primaryBucket}/${path}`, {
+            method: "POST",
+            headers: {
+                apikey: config.anonKey,
+                Authorization: `Bearer ${token}`,
+                "Content-Type": file.type || "application/octet-stream",
+                "x-upsert": "true"
+            },
+            body: file
+        });
+
+        if (!response.ok) {
+            response = await fetch(`${storageUrl}/object/${fallbackBucket}/${path}`, {
+                method: "POST",
+                headers: {
+                    apikey: config.anonKey,
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": file.type || "application/octet-stream",
+                    "x-upsert": "true"
+                },
+                body: file
+            });
+
+            if (!response.ok) {
+                const message = await response.text();
+                throw new Error(message || "Nao foi possivel enviar a imagem.");
+            }
+
+            return `${storageUrl}/object/public/${fallbackBucket}/${path}`;
+        }
+
+        return `${storageUrl}/object/public/${primaryBucket}/${path}`;
+    }
+
+    async function createUser({
+        email,
+        password,
+        unit_id,
+        unit_ids,
+        role
+    }, token) {
+        const endpoint = config.createUserEndpoint || "/api/create-user";
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                email,
+                password,
+                unit_id,
+                unit_ids,
+                role
+            })
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Nao foi possivel criar usuario.");
+        }
+
+        return response.json();
+    }
+
+    async function deleteUser({
+        id,
+        email
+    }, token) {
+        const endpoint = config.deleteUserEndpoint || "/api/delete-user";
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                id,
+                email
+            })
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Nao foi possivel excluir usuario.");
+        }
+
+        return response.json();
+    }
+
+    window.IpecSupabase = {
+        signIn,
+        getProfile,
+        getPublicData,
+        getAdminData,
+        replaceTable,
+        upsertConfig,
+        uploadBulletinImage,
+        uploadSiteImage,
+        uploadStoredSiteContent,
+        createUser,
+        deleteUser,
+        request
+    };
+})();

@@ -1,0 +1,118 @@
+@media (max-width: 980px) {
+    .site-header {
+        position: relative;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .brand {
+        width: 100%;
+        justify-content: center;
+    }
+    .main-nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    .hero-section {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    .hero-panel {
+        max-width: 520px;
+    }
+    .intro-grid,
+    .schedule-grid,
+    .schedule-top,
+    .units-grid,
+    .work-diary-hero,
+    .work-diary-grid,
+    .work-detail-grid,
+    .media-placeholder-grid,
+    .ministries-grid,
+    .app-section,
+    .first-visit {
+        grid-template-columns: 1fr;
+    }
+    .work-diary-hero {
+        min-height: 380px;
+    }
+    .app-image img {
+        height: auto;
+        max-height: 560px;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        padding-inline: 14px;
+    }
+    .main-nav a {
+        font-size: 14px;
+    }
+    .header-socials a,
+    .footer-socials a {
+        width: 38px;
+        height: 38px;
+    }
+    .hero-section {
+        padding: 54px 18px 34px;
+    }
+    .hero-content h1 {
+        font-size: 52px;
+    }
+    .hero-selector {
+        padding: 14px;
+    }
+    .hero-actions,
+    .store-actions {
+        flex-direction: column;
+    }
+    .btn,
+    .store-actions a {
+        width: 100%;
+    }
+    .marquee div {
+        gap: 22px;
+        animation-duration: 16s;
+    }
+    .bulletin-card {
+        min-width: 250px;
+        max-width: 250px;
+    }
+    .section,
+    .video-feature,
+    .app-section,
+    .first-visit {
+        width: min(100% - 28px, var(--max));
+    }
+    .intro-grid article,
+    .schedule-card,
+    .ministries-grid article {
+        min-height: 0;
+        padding: 22px;
+    }
+    .video-frame {
+        padding: 7px;
+    }
+    .unit-card img {
+        height: 220px;
+    }
+    .first-visit {
+        margin-bottom: 54px;
+        padding: 28px 22px;
+    }
+    .work-diary-hero,
+    .work-diary-card {
+        padding: 22px;
+    }
+    .work-diary-hero .btn {
+        width: 100%;
+    }
+    .app-section {
+        padding: 56px 0;
+    }
+    .footer-links,
+    .footer-contact {
+        flex-direction: column;
+    }
+}

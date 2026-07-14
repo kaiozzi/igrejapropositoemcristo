@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diário da Obra do novo templo IPEC Santa Luzia">
+    <title>Diário da Obra | IPEC Santa Luzia</title>
+    <link rel="icon" type="image/png" href="img/logosite.png">
+    <link rel="apple-touch-icon" href="img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html#inicio" aria-label="IPEC Global">
+            <img src="img/logo.png" alt="Logo IPEC">
+            <span>IPEC</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Menu principal">
+            <a href="index.html#diario-obra">Voltar ao site</a>
+            <a href="#status">Status</a>
+            <a href="#midias">Fotos e vídeos</a>
+            <a href="#doacoes">Doações</a>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <section class="hero-section detail-hero">
+            <div class="hero-backdrop" aria-hidden="true">
+                <img src="img/santaluzia.png" alt="">
+            </div>
+
+            <div class="hero-content">
+                <p class="eyebrow">Diário da Obra</p>
+                <h1>Novo templo IPEC Santa Luzia.</h1>
+                <p class="hero-text">
+                    Esta página vai reunir o acompanhamento completo da obra: etapas, fotos, vídeos, necessidades, valores arrecadados e informações oficiais para doação.
+                </p>
+            </div>
+        </section>
+
+        <section class="section work-detail-section" id="status">
+            <div class="section-heading">
+                <p class="eyebrow">Status da obra</p>
+                <h2>Acompanhamento detalhado.</h2>
+            </div>
+
+            <div class="work-detail-grid">
+                <article class="work-diary-card featured">
+                    <span>Etapa atual</span>
+                    <strong>Em preparação</strong>
+                    <p>Quando as informações oficiais forem definidas, esta área mostrará a fase atual da construção e os próximos passos.</p>
+                </article>
+                <article class="work-diary-card">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Próximas etapas</span>
+                    <strong>Em breve</strong>
+                    <p>Lista de prioridades, necessidades e ações da obra será publicada aqui.</p>
+                </article>
+                <article class="work-diary-card">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Prestação de contas</span>
+                    <strong>Em breve</strong>
+                    <p>Valores arrecadados e atualizações financeiras oficiais entrarão nesta página.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section work-detail-section" id="midias">
+            <div class="section-heading">
+                <p class="eyebrow">Fotos e vídeos</p>
+                <h2>Registros da construção.</h2>
+            </div>
+
+            <div class="media-placeholder-grid">
+                <article>
+                    <i class="fa-solid fa-image"></i>
+                    <strong>Galeria de fotos</strong>
+                    <p>Espaço reservado para imagens da obra.</p>
+                </article>
+                <article>
+                    <i class="fa-solid fa-video"></i>
+                    <strong>Vídeos da obra</strong>
+                    <p>Espaço reservado para vídeos e atualizações em movimento.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="first-visit" id="doacoes">
+            <div>
+                <p class="eyebrow">Doações</p>
+                <h2>Pix em breve.</h2>
+                <p>A chave oficial de doação será publicada somente depois da confirmação da liderança.</p>
+            </div>
+            <a class="btn btn-primary" href="index.html#contato">
+                <i class="fa-brands fa-whatsapp"></i>
+                Falar com a IPEC
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">
+            <img src="img/logofinal.png" alt="IPEC Global">
+            <p>Conectando vidas ao propósito.</p>
+        </div>
+        <small>© 2026 IPEC Global. Todos os direitos reservados.</small>
+    </footer>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-api.js"></script>
+    <script src="js/site-content.js"></script>
+    <script>
+        async function carregarDiarioDaObra() {
+            if (!window.IpecSupabase || !window.IpecSiteContent) return;
+
+            try {
+                const dados = await window.IpecSupabase.getPublicData();
+                window.IpecSiteContent.renderDiaryPage(dados);
+            } catch (erro) {
+                console.warn("Nao foi possivel carregar o Diario da Obra.", erro);
+            }
+        }
+
+        carregarDiarioDaObra();
+    </script>
+</body>
+
+</html>

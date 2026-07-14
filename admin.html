@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPEC Admin</title>
+    <link rel="icon" type="image/png" href="img/logoadm.png">
+    <link rel="apple-touch-icon" href="img/logoadm.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <main class="admin-shell">
+        <section class="login-view" id="loginView">
+            <div class="login-card">
+                <img src="img/logo.png" alt="IPEC">
+                <p>IPEC Admin</p>
+                <h1>Entrar no painel</h1>
+                <form id="loginForm">
+                    <label>
+                        Email
+                        <input type="email" id="loginEmail" autocomplete="username" required>
+                    </label>
+                    <label>
+                        Senha
+                        <input type="password" id="loginPassword" autocomplete="current-password" required>
+                    </label>
+                    <button type="submit">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Entrar
+                    </button>
+                    <small id="loginMessage"></small>
+                </form>
+            </div>
+        </section>
+
+        <section class="dashboard-view hidden" id="dashboardView">
+            <aside class="sidebar">
+                <div class="sidebar-brand">
+                    <img src="img/logo.png" alt="IPEC">
+                    <div>
+                        <strong>IPEC Admin</strong>
+                        <span id="userRole">Admin geral</span>
+                    </div>
+                </div>
+
+                <nav>
+                    <button class="nav-button active" data-panel="boletimPanel">
+                        <i class="fa-solid fa-images"></i>
+                        Boletim
+                    </button>
+                    <button class="nav-button" data-panel="programacaoPanel">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Programação
+                    </button>
+                    <button class="nav-button" data-panel="diarioObraPanel">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                        DiÃ¡rio da Obra
+                    </button>
+                    <button class="nav-button" data-panel="departamentosPanel">
+                        <i class="fa-solid fa-layer-group"></i>
+                        Departamentos
+                    </button>
+                    <button class="nav-button" data-panel="usuariosPanel">
+                        <i class="fa-solid fa-users-gear"></i>
+                        Usuários
+                    </button>
+                </nav>
+
+                <a class="public-link" href="index.html" target="_blank">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Ver site público
+                </a>
+                <button class="logout-button" id="logoutButton">
+                    <i class="fa-solid fa-power-off"></i>
+                    Sair
+                </button>
+            </aside>
+
+            <section class="workspace">
+                <header class="workspace-header">
+                    <div>
+                        <p>Painel de conteúdo</p>
+                        <h1 id="workspaceTitle">Boletim</h1>
+                    </div>
+                    <button class="save-button" id="saveButton">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Publicar alterações
+                    </button>
+                </header>
+
+                <section class="panel" id="boletimPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Eventos e avisos</h2>
+                            <p>Cadastre cartazes, nomes e descrições por igreja. O site público mostra o boletim conforme a unidade selecionada.</p>
+                        </div>
+                        <label class="unit-filter">
+                            Igreja
+                            <select id="bulletinUnitSelect"></select>
+                        </label>
+                        <button class="ghost-button" id="addBulletin">
+                            <i class="fa-solid fa-plus"></i>
+                            Adicionar evento
+                        </button>
+                    </div>
+                    <div class="content-list" id="bulletinList"></div>
+                </section>
+
+                <section class="panel hidden" id="programacaoPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Programação por unidade</h2>
+                            <p>Edite cultos e encontros de cada igreja. Administradores de unidade só alteram a própria IPEC.</p>
+                        </div>
+                        <label class="unit-filter">
+                            Unidade
+                            <select id="adminUnitSelect"></select>
+                        </label>
+                    </div>
+                    <div class="content-list" id="scheduleList"></div>
+                    <button class="ghost-button" id="addSchedule">
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar encontro
+                    </button>
+                </section>
+
+                <section class="panel hidden" id="diarioObraPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>DiÃ¡rio da Obra</h2>
+                            <p>Gerencie textos, Pix, BI, campanha, dados financeiros, fotos e vÃ­deos exibidos no site.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-list">
+                        <article class="editor-card full-editor-card">
+                            <div class="form-grid">
+                                <label>TÃ­tulo<input data-diario-field="title"></label>
+                                <label>SubtÃ­tulo<input data-diario-field="subtitle"></label>
+                                <label class="wide">Texto principal<textarea data-diario-field="main_text"></textarea></label>
+                                <label>TÃ­tulo das informaÃ§Ãµes<input data-diario-field="info_title"></label>
+                                <label>TÃ­tulo da mensagem<input data-diario-field="message_title"></label>
+                                <label class="wide">InformaÃ§Ãµes gerais<textarea data-diario-field="info_text"></textarea></label>
+                                <label class="wide">Mensagens<textarea data-diario-field="message_text"></textarea></label>
+                                <label>TÃ­tulo financeiro<input data-diario-field="financial_title"></label>
+                                <label>TÃ­tulo da campanha<input data-diario-field="campaign_title"></label>
+                                <label class="wide">Dados financeiros<textarea data-diario-field="financial_text"></textarea></label>
+                                <label class="wide">InformaÃ§Ãµes da campanha<textarea data-diario-field="campaign_text"></textarea></label>
+                            </div>
+                        </article>
+
+                        <article class="editor-card full-editor-card">
+                            <div class="form-grid">
+                                <label>Chave PIX<input data-diario-field="pix_key"></label>
+                                <label>Nome do favorecido<input data-diario-field="pix_receiver"></label>
+                                <label>Banco<input data-diario-field="pix_bank"></label>
+                                <label>Enviar QR Code<input type="file" accept="image/*" id="pixQrFile"></label>
+                                <label class="wide">URL do QR Code<input data-diario-field="pix_qrcode_url"></label>
+                            </div>
+                        </article>
+
+                        <article class="editor-card full-editor-card">
+                            <div class="form-grid">
+                                <label>TÃ­tulo do BI<input data-diario-field="bi_title"></label>
+                                <label>Exibir BI
+                                    <select data-diario-field="bi_enabled">
+                                        <option value="false">NÃ£o exibir</option>
+                                        <option value="true">Exibir</option>
+                                    </select>
+                                </label>
+                                <label class="wide">DescriÃ§Ã£o do BI<textarea data-diario-field="bi_description"></textarea></label>
+                                <label class="wide">URL do BI<input data-diario-field="bi_url"></label>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="panel-heading sub-heading">
+                        <div>
+                            <h2>Fotos e vÃ­deos da obra</h2>
+                            <p>Fotos sÃ£o enviadas ao Storage. VÃ­deos usam links do YouTube.</p>
+                        </div>
+                        <button class="ghost-button" id="addObraMedia">
+                            <i class="fa-solid fa-plus"></i>
+                            Adicionar registro
+                        </button>
+                    </div>
+                    <div class="content-list" id="obraMediaList"></div>
+                </section>
+
+                <section class="panel hidden" id="departamentosPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Departamentos</h2>
+                            <p>Crie, edite, desative e reordene os departamentos exibidos no site global.</p>
+                        </div>
+                        <button class="ghost-button" id="addDepartamento">
+                            <i class="fa-solid fa-plus"></i>
+                            Adicionar departamento
+                        </button>
+                    </div>
+                    <div class="content-list sortable-list" id="departamentosList"></div>
+                </section>
+
+                <section class="panel hidden" id="usuariosPanel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Usuários</h2>
+                            <p>Somente o admin geral pode criar e gerenciar acessos das unidades.</p>
+                        </div>
+                    </div>
+                    <form class="user-form" id="userForm">
+                        <label>
+                            Email
+                            <input type="email" id="newUserEmail" placeholder="unidade@ipec.com" required>
+                        </label>
+                        <label>
+                            Senha
+                            <input type="text" id="newUserPassword" placeholder="senha inicial" required>
+                        </label>
+                        <fieldset class="access-fieldset">
+                            <legend>Acessos</legend>
+                            <label>
+                                <input type="checkbox" id="newUserAdmin">
+                                Admin geral
+                            </label>
+                            <label>
+                                <input type="checkbox" name="newUserUnits" value="santa-luzia">
+                                Acesso à IPEC Santa Luzia
+                            </label>
+                            <label>
+                                <input type="checkbox" name="newUserUnits" value="lafaiete">
+                                Acesso à IPEC Conselheiro Lafaiete
+                            </label>
+                            <label>
+                                <input type="checkbox" name="newUserUnits" value="gw">
+                                Acesso à IPEC GW
+                            </label>
+                        </fieldset>
+                        <button type="submit">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Criar usuário
+                        </button>
+                    </form>
+                    <div class="users-grid" id="usersGrid"></div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

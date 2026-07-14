@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ensino IPEC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ensino.css">
+</head>
+<body>
+  <header class="ensino-header"><a class="brand" href="index.html"><img src="img/logo.png" alt="IPEC"><span>IPEC <small>ENSINO</small></span></a><a class="top-link" href="index.html">Voltar ao site</a></header>
+  <section class="hero"><h1>Ensino IPEC</h1><p>Uma área para aprender, crescer e acompanhar sua caminhada nos cursos da igreja.</p></section>
+  <main class="container">
+    <section id="loginView" class="login-card">
+      <h2>Acesse sua turma</h2><p>Entre com o e-mail e a senha cadastrados pela administração.</p>
+      <form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required></label><label>Senha<input id="password" type="password" autocomplete="current-password" required></label><button>Entrar no Ensino</button><div id="message" class="message"></div></form>
+    </section>
+    <section id="dashboardView" class="hidden">
+      <div class="dashboard-head"><div><h2 id="welcome">Olá!</h2><p id="roleText">Seus cursos e turmas.</p></div><div class="stack"><a id="adminLink" class="button secondary hidden" href="ensino-admin.html">Administrar Ensino</a><button id="logout" class="secondary">Sair</button></div></div>
+      <div id="courseList" class="cards"></div>
+    </section>
+  </main>
+  <script src="js/supabase-config.js"></script><script src="js/supabase-api.js"></script><script src="js/ensino.js"></script>
+</body>
+</html>

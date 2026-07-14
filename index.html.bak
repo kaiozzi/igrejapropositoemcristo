@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Igreja Propósito em Cristo -  Conectando vidas ao Propósito de Deus!">
+    <title>IPEC Global</title>
+    <link rel="icon" type="image/png" href="img/logosite.png">
+    <link rel="apple-touch-icon" href="img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="IPEC Global">
+            <img src="img/logo.png" alt="Logo IPEC">
+            <span>IPEC</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Menu principal">
+            <a href="#sobre">Sobre</a>
+            <a href="#cultos">Cultos</a>
+            <a href="#unidades">Unidades</a>
+            <a href="#diario-obra">Diário da Obra</a>
+            <a href="#ministerios">Ministérios</a>
+            <a href="#app">App</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="header-socials" aria-label="Redes sociais">
+            <a href="https://www.instagram.com/igrejapropositoemcristo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.youtube.com/@propositocristo8434" target="_blank" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <section class="hero-section">
+            <div class="hero-backdrop" aria-hidden="true">
+                <img src="img/segunda.png" alt="">
+            </div>
+
+            <div class="hero-content">
+                <p class="eyebrow">Igreja Propósito em Cristo</p>
+                <h1> Conectando vidas ao propósito de Deus!.</h1>
+                <p class="hero-text">
+                    Seja bem-vindo à IPEC. Aqui você encontra comunhão, ensino, adoração e uma família pronta para caminhar com você.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#unidades">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Planeje sua visita
+                    </a>
+                    <a class="btn btn-secondary" href="#cultos">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Ver horários
+                    </a>
+                </div>
+
+                <div class="hero-selector" aria-label="Escolha sua unidade IPEC">
+                    <label class="church-select">
+                        <span>Sua unidade IPEC</span>
+                        <select id="churchGlobalSelect" aria-label="Escolha sua unidade IPEC">
+                            <option value="santa-luzia">IPEC Santa Luzia</option>
+                            <option value="lafaiete">IPEC Conselheiro Lafaiete</option>
+                            <option value="gw">IPEC GW</option>
+                        </select>
+                    </label>
+                    <p class="nearest-status" id="nearestStatus">Tentando encontrar a IPEC mais proxima...</p>
+                </div>
+            </div>
+
+            <aside class="hero-panel" aria-label="Próximo encontro">
+                <span>Próximo encontro</span>
+                <strong id="nextMeetingTitle">Carregando programação...</strong>
+                <p id="nextMeetingInfo">Estamos encontrando o próximo encontro da semana.</p>
+                <a href="#unidades">Encontrar unidade</a>
+            </aside>
+        </section>
+
+        <section class="marquee" aria-label="Mensagem da igreja">
+            <div>
+                <span>Aqui é seu lugar</span>
+                <span>Aqui é seu lugar</span>
+                <span>Aqui é seu lugar</span>
+                <span>Aqui é seu lugar</span>
+                <span>Aqui é seu lugar</span>
+                <span>Aqui é seu lugar</span>
+            </div>
+        </section>
+
+        <section class="bulletin-section" aria-label="Boletim da igreja">
+            <div class="bulletin-heading">
+                <p class="eyebrow">Boletim IPEC</p>
+                <h2>Eventos e avisos importantes.</h2>
+            </div>
+
+            <div class="bulletin-track" id="bulletinTrack" aria-label="Eventos em destaque">
+                <article class="bulletin-card">
+                    <img class="bulletin-image" src="img/boletim-01.png" alt="Cartaz do Domingo de Celebração">
+                    <div class="bulletin-fallback">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <div class="bulletin-info">
+                        <span>Domingo</span>
+                        <h3>Domingo de Celebração</h3>
+                        <p>Adoração, palavra e comunhão para toda a família.</p>
+                    </div>
+                </article>
+
+                <article class="bulletin-card">
+                    <img class="bulletin-image" src="img/boletim-02.png" alt="Cartaz de voluntários IPEC">
+                    <div class="bulletin-fallback">
+                        <i class="fa-solid fa-hands-holding-heart"></i>
+                    </div>
+                    <div class="bulletin-info">
+                        <span>Inscrições abertas</span>
+                        <h3>Novos voluntários</h3>
+                        <p>Há um lugar para servir nos departamentos da igreja.</p>
+                    </div>
+                </article>
+
+                <article class="bulletin-card">
+                    <img class="bulletin-image" src="img/boletim-03.png" alt="Cartaz do aplicativo IPEC">
+                    <div class="bulletin-fallback">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div class="bulletin-info">
+                        <span>Conecte-se</span>
+                        <h3>App IPEC</h3>
+                        <p>Acompanhe cultos, programação e avisos em um só lugar.</p>
+                    </div>
+                </article>
+
+                <article class="bulletin-card">
+                    <img class="bulletin-image" src="img/boletim-04.png" alt="Cartaz para primeira visita">
+                    <div class="bulletin-fallback">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="bulletin-info">
+                        <span>Primeira vez?</span>
+                        <h3>Planeje sua visita</h3>
+                        <p>Escolha sua unidade e venha viver esse tempo com a gente.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section intro-section" id="sobre">
+            <div class="section-heading">
+                <p class="eyebrow">Nossa casa</p>
+                <h2>Uma casa de Propósito, Secreto e Mesa.</h2>
+            </div>
+
+            <div class="intro-grid">
+                <article>
+                    <i class="fa-solid fa-heart"></i>
+                    <h3>Propósito</h3>
+                    <p>Objetivo, Finalidade, intuito aquilo que se busca alcançar!</p>
+                </article>
+                <article>
+                    <i class="fa-solid fa-book-open"></i>
+                    <h3>Secreto</h3>
+                    <p>Secreto é entender que é muito mais que devocional é uma vida dedicada a Deus.</p>
+                </article>
+                <article>
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                    <h3>Mesa</h3>
+                    <p>Mesa é o lugar onde todos se assentam como iguais, vivem em comunhão e encontram um lugar para pertencer.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="video-feature">
+            <div class="section-heading">
+                <p class="eyebrow">Institucional</p>
+                <h2>Conheça a história e a visão da IPEC.</h2>
+            </div>
+            <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/rVbTg87I_gw?si=MWy1GjCaqAzK8kOd" title="Vídeo institucional IPEC" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="section schedule-section" id="cultos">
+            <div class="schedule-top">
+                <div class="section-heading">
+                    <p class="eyebrow">Programação</p>
+                    <h2>Encontros da semana.</h2>
+                </div>
+
+                <div class="selected-unit-panel">
+                    <span>Programacao personalizada</span>
+                    <strong id="selectedUnitName">IPEC Santa Luzia</strong>
+                    <small id="nearestUnitLabel"></small>
+                </div>
+            </div>
+
+            <div class="schedule-grid" id="scheduleGrid" aria-live="polite">
+            </div>
+        </section>
+
+        <section class="section units-section" id="unidades">
+            <div class="section-heading">
+                <p class="eyebrow">Unidades</p>
+                <h2>Encontre a IPEC mais perto de você.</h2>
+            </div>
+
+            <div class="units-grid">
+                <article class="unit-card" data-unidade="santa-luzia">
+                    <img src="img/santaluzia.png" alt="IPEC Santa Luzia">
+                    <div>
+                        <span>Santa Luzia</span>
+                        <h3>IPEC Santa Luzia</h3>
+                        <p>R. José Belizário Filho, 215 - Conj. Cristina, Santa Luzia - MG</p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=R.+Jos%C3%A9+Beliz%C3%A1rio+Filho,+215,+Santa+Luzia,+MG" target="_blank">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            Abrir no Maps
+                        </a>
+                    </div>
+                </article>
+
+                <article class="unit-card" data-unidade="lafaiete">
+                    <img src="img/lafaiete.png" alt="IPEC Conselheiro Lafaiete">
+                    <div>
+                        <span>Conselheiro Lafaiete</span>
+                        <h3>IPEC Conselheiro Lafaiete</h3>
+                        <p>Rua Basílio Bianchetti, 200B - Santa Clara, Conselheiro Lafaiete - MG</p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Bas%C3%ADlio+Bianchetti,+200B,+Conselheiro+Lafaiete,+MG" target="_blank">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            Abrir no Maps
+                        </a>
+                    </div>
+                </article>
+
+                <article class="unit-card" data-unidade="gw">
+                    <img src="img/gw.png" alt="IPEC Granja Werneck">
+                    <div>
+                        <span>Granja Werneck</span>
+                        <h3>IPEC GW</h3>
+                        <p>R. dos Vencedores, 44 - Granja Werneck, Belo Horizonte - MG</p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=R.+dos+Vencedores,+44,+Granja+Werneck,+Belo+Horizonte,+MG" target="_blank">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            Abrir no Maps
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="first-visit">
+            <div>
+                <p class="eyebrow">Primeira vez?</p>
+                <h2>Nós queremos te receber bem.</h2>
+                <p>Chegue como você está. Nossa equipe pode te ajudar a encontrar uma unidade, entender os horários e dar o primeiro passo com tranquilidade.</p>
+            </div>
+            <a class="btn btn-primary" href="#contato">
+                <i class="fa-brands fa-whatsapp"></i>
+                Falar com a IPEC
+            </a>
+        </section>
+
+        <section class="section work-diary-section" id="diario-obra">
+            <div class="work-diary-hero">
+                <div>
+                    <p class="eyebrow">Diário da Obra</p>
+                    <h2>Novo templo IPEC Santa Luzia.</h2>
+                    <p>
+                        Acompanhe aqui os próximos passos da construção do novo templo da IPEC Santa Luzia. Em breve vamos publicar os valores arrecadados, etapas da obra, fotos do avanço e o Pix para doações.
+                    </p>
+                </div>
+                <a class="btn btn-primary" href="#contato">
+                    <i class="fa-solid fa-hands-holding-heart"></i>
+                    Falar sobre doações
+                </a>
+            </div>
+
+            <div class="work-diary-grid">
+                <article class="work-diary-card featured">
+                    <span>Arrecadado até agora</span>
+                    <strong>Em breve</strong>
+                    <p>Assim que os valores oficiais forem definidos, esta área será atualizada para a igreja acompanhar tudo com transparência.</p>
+                </article>
+                <article class="work-diary-card">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>Pix para doação</span>
+                    <strong>Aguardando chave oficial</strong>
+                    <p>O Pix será publicado aqui somente quando a chave de doação estiver confirmada pela liderança.</p>
+                </article>
+                <article class="work-diary-card">
+                    <i class="fa-solid fa-helmet-safety"></i>
+                    <span>Status da obra</span>
+                    <strong>Preparando atualizações</strong>
+                    <p>Este espaço vai mostrar etapas, necessidades e novidades da construção do novo templo.</p>
+                    <a class="work-diary-link" href="diario-obra.html" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Ver detalhes da obra
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="app-section" id="app">
+            <div class="app-image">
+                <img src="img/app-banner.png" alt="Aplicativo IPEC">
+            </div>
+            <div class="app-content">
+                <p class="eyebrow">Conecte-se</p>
+                <h2>Baixe nosso aplicativo.</h2>
+                <p>Acompanhe cultos, conteúdos, programação e tudo que acontece na igreja em um só lugar.</p>
+                <div class="store-actions">
+                    <a href="https://play.google.com/store/apps/details?id=br.com.eklesia.appEK3366&pcampaignid=web_share" target="_blank">
+                        <i class="fa-brands fa-google-play"></i>
+                        Google Play
+                    </a>
+                    <a href="https://apps.apple.com/br/app/igreja-prop%C3%B3sito-em-cristo/id6745105291" target="_blank">
+                        <i class="fa-brands fa-apple"></i>
+                        App Store
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section ministries-section" id="ministerios">
+            <div class="section-heading">
+                <p class="eyebrow">Ministérios</p>
+                <h2>Há um lugar para servir.</h2>
+            </div>
+
+            <div class="ministries-grid">
+                <article>
+                    <img class="ministry-logo" src="img/dep01.png" alt="Departamento IPEC 01">
+                    <div class="ministry-placeholder">01</div>
+                    <h3>Departamento 01</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep02.png" alt="Departamento IPEC 02">
+                    <div class="ministry-placeholder">02</div>
+                    <h3>Departamento 02</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep03.png" alt="Departamento IPEC 03">
+                    <div class="ministry-placeholder">03</div>
+                    <h3>Departamento 03</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep04.png" alt="Departamento IPEC 04">
+                    <div class="ministry-placeholder">04</div>
+                    <h3>Departamento 04</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep05.png" alt="Departamento IPEC 05">
+                    <div class="ministry-placeholder">05</div>
+                    <h3>Departamento 05</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep06.png" alt="Departamento IPEC 06">
+                    <div class="ministry-placeholder">06</div>
+                    <h3>Departamento 06</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep07.png" alt="Departamento IPEC 07">
+                    <div class="ministry-placeholder">07</div>
+                    <h3>Departamento 07</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep08.png" alt="Departamento IPEC 08">
+                    <div class="ministry-placeholder">08</div>
+                    <h3>Departamento 08</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep09.png" alt="Departamento IPEC 09">
+                    <div class="ministry-placeholder">09</div>
+                    <h3>Departamento 09</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep10.png" alt="Departamento IPEC 10">
+                    <div class="ministry-placeholder">10</div>
+                    <h3>Departamento 10</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep11.png" alt="Departamento IPEC 11">
+                    <div class="ministry-placeholder">11</div>
+                    <h3>Departamento 11</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep12.png" alt="Departamento IPEC 12">
+                    <div class="ministry-placeholder">12</div>
+                    <h3>Departamento 12</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep13.png" alt="Departamento IPEC 13">
+                    <div class="ministry-placeholder">13</div>
+                    <h3>Departamento 13</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep14.png" alt="Departamento IPEC 14">
+                    <div class="ministry-placeholder">14</div>
+                    <h3>Departamento 14</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep15.png" alt="Departamento IPEC 15">
+                    <div class="ministry-placeholder">15</div>
+                    <h3>Departamento 15</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+                <article>
+                    <img class="ministry-logo" src="img/dep16.png" alt="Departamento IPEC 16">
+                    <div class="ministry-placeholder">16</div>
+                    <h3>Departamento 16</h3>
+                    <p>Adicione aqui o nome e uma breve descrição deste departamento.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contato">
+        <div class="footer-brand">
+            <img src="img/logofinal.png" alt="IPEC Global">
+            <p>Conectando vidas ao propósito.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#sobre">Sobre</a>
+            <a href="#cultos">Cultos</a>
+            <a href="#unidades">Unidades</a>
+            <a href="#diario-obra">Diário da Obra</a>
+            <a href="#ministerios">Ministérios</a>
+            <a href="#app">App</a>
+        </div>
+
+        <div class="footer-contact">
+            <span><i class="fa-solid fa-envelope"></i> contato.ipecglobal@gmail.com</span>
+            <span><i class="fa-solid fa-phone"></i> (31) 99999-9999</span>
+            <span><i class="fa-solid fa-location-dot"></i> Minas Gerais, Brasil</span>
+        </div>
+
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/igrejapropositoemcristo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.youtube.com/@propositocristo8434" target="_blank" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+        </div>
+
+        <small>© 2026 IPEC Global. Todos os direitos reservados.</small>
+    </footer>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-api.js"></script>
+    <script src="js/site-content.js"></script>
+    <script>
+        const programacoesPorUnidade = {
+            "santa-luzia": {
+                nome: "IPEC Santa Luzia",
+                latitude: -19.7696,
+                longitude: -43.8516,
+                encontros: [{
+                        dia: 0,
+                        hora: 18,
+                        minuto: 0,
+                        diaTexto: "Domingo",
+                        horarioTexto: "18h",
+                        titulo: "Culto de Celebração",
+                        descricao: "Adoração, palavra e comunhão para toda a família."
+                    },
+                    {
+                        dia: 3,
+                        hora: 20,
+                        minuto: 0,
+                        diaTexto: "Quarta",
+                        horarioTexto: "20h",
+                        titulo: "Ensino e Palavra",
+                        descricao: "Um tempo para crescer em fé, maturidade e propósito."
+                    },
+                    {
+                        dia: 6,
+                        hora: 19,
+                        minuto: 30,
+                        diaTexto: "Sábado",
+                        horarioTexto: "19h30",
+                        titulo: "Encontro de Ministérios",
+                        descricao: "Conexão, serviço e preparo para os departamentos da igreja."
+                    }
+                ]
+            },
+            lafaiete: {
+                nome: "IPEC Conselheiro Lafaiete",
+                latitude: -20.6603,
+                longitude: -43.7867,
+                encontros: [{
+                        dia: 0,
+                        hora: 19,
+                        minuto: 0,
+                        diaTexto: "Domingo",
+                        horarioTexto: "19h",
+                        titulo: "Culto de Celebração",
+                        descricao: "Uma noite de adoração, palavra e família."
+                    },
+                    {
+                        dia: 4,
+                        hora: 20,
+                        minuto: 0,
+                        diaTexto: "Quinta",
+                        horarioTexto: "20h",
+                        titulo: "Ensino e Palavra",
+                        descricao: "Conteúdo bíblico para aprofundar a fé."
+                    }
+                ]
+            },
+            gw: {
+                nome: "IPEC GW",
+                latitude: -19.8242,
+                longitude: -43.9241,
+                encontros: [{
+                        dia: 0,
+                        hora: 18,
+                        minuto: 30,
+                        diaTexto: "Domingo",
+                        horarioTexto: "18h30",
+                        titulo: "Culto de Celebração",
+                        descricao: "Celebração, palavra e comunhão em família."
+                    },
+                    {
+                        dia: 3,
+                        hora: 19,
+                        minuto: 30,
+                        diaTexto: "Quarta",
+                        horarioTexto: "19h30",
+                        titulo: "Quarta Profética",
+                        descricao: "Um encontro de oração, palavra e direção."
+                    }
+                ]
+            }
+        };
+
+        const boletinsPadrao = [{
+                data: "Domingo",
+                titulo: "Domingo de Celebração",
+                descricao: "Adoração, palavra e comunhão para toda a família.",
+                imagem: "img/boletim-01.png"
+            },
+            {
+                data: "Inscrições abertas",
+                titulo: "Novos voluntários",
+                descricao: "Há um lugar para servir nos departamentos da igreja.",
+                imagem: "img/boletim-02.png"
+            },
+            {
+                data: "Conecte-se",
+                titulo: "App IPEC",
+                descricao: "Acompanhe cultos, programação e avisos em um só lugar.",
+                imagem: "img/boletim-03.png"
+            }
+        ];
+
+        const boletinsPorUnidade = {
+            "santa-luzia": structuredClone(boletinsPadrao),
+            lafaiete: structuredClone(boletinsPadrao),
+            gw: structuredClone(boletinsPadrao)
+        };
+
+        let unidadeMaisProxima = "";
+        let unidadeEscolhidaManualmente = localStorage.getItem("ipec-unidade") || "";
+
+        ["__SITE_SETTINGS__", "__site_settings__", "__IPEC_SITE_CONTENT__", "SITE-CONTENT"].forEach((key) => {
+            localStorage.removeItem(key);
+        });
+
+        function escaparHtml(valor) {
+            return String(valor || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizarBoletim(item) {
+            if (!item || typeof item !== "object") return null;
+            if (item.departments || item.workDiary) return null;
+            if (item.name && !item.titulo && !item.title) return null;
+
+            const boletim = {
+                data: item.data || item.label || "",
+                titulo: item.titulo || item.title || "",
+                descricao: item.descricao || item.description || "",
+                imagem: item.imagem || item.image_url || ""
+            };
+            const combinado = `${boletim.data} ${boletim.titulo} ${boletim.descricao} ${boletim.imagem}`;
+
+            if (/__IPEC_SITE_CONTENT__|SITE-CONTENT|"?departments"?|"?workDiary"?/i.test(combinado)) {
+                return null;
+            }
+
+            if (!boletim.titulo.trim() && !boletim.data.trim() && !boletim.imagem.trim()) {
+                return null;
+            }
+
+            return boletim;
+        }
+
+        function aplicarDadosDoPainel() {
+            if (window.IpecSupabase && !["localhost", "127.0.0.1", ""].includes(window.location.hostname) && window.location.protocol !== "file:") {
+                localStorage.removeItem("ipec-site-data");
+                return;
+            }
+
+            const dadosSalvos = localStorage.getItem("ipec-site-data");
+
+            if (!dadosSalvos) return;
+
+            try {
+                const dados = JSON.parse(dadosSalvos);
+
+                if (dados.programacoes) {
+                    Object.entries(dados.programacoes).forEach(([id, encontros]) => {
+                        if (programacoesPorUnidade[id]) {
+                            programacoesPorUnidade[id].encontros = encontros;
+                        }
+                    });
+                }
+
+                if (Array.isArray(dados.boletins)) {
+                    Object.keys(boletinsPorUnidade).forEach((id) => {
+                        boletinsPorUnidade[id] = dados.boletins.map(normalizarBoletim).filter(Boolean);
+                    });
+                    renderizarBoletim();
+                } else if (dados.boletins) {
+                    Object.entries(dados.boletins).forEach(([id, boletins]) => {
+                        if (boletinsPorUnidade[id] && Array.isArray(boletins)) {
+                            boletinsPorUnidade[id] = boletins.map(normalizarBoletim).filter(Boolean);
+                        }
+                    });
+                    renderizarBoletim();
+                }
+            } catch (erro) {
+                console.warn("Nao foi possivel carregar os dados do painel IPEC.", erro);
+            }
+        }
+
+        async function carregarDadosDoSupabase() {
+            if (!window.IpecSupabase) return;
+
+            try {
+                const dados = await window.IpecSupabase.getPublicData();
+
+                if (Array.isArray(dados.boletins)) {
+                    Object.keys(boletinsPorUnidade).forEach((id) => {
+                        boletinsPorUnidade[id] = dados.boletins
+                            .filter((boletim) => (boletim.unit_id || "santa-luzia") === id)
+                            .map(normalizarBoletim)
+                            .filter(Boolean);
+                    });
+                    renderizarBoletim();
+                }
+
+                if (Array.isArray(dados.programacoes)) {
+                    Object.keys(programacoesPorUnidade).forEach((id) => {
+                        const encontros = dados.programacoes
+                            .filter((item) => item.unit_id === id)
+                            .map((item) => ({
+                                dia: item.day,
+                                hora: item.hour,
+                                minuto: item.minute,
+                                diaTexto: item.day_text,
+                                horarioTexto: item.time_text,
+                                titulo: item.title,
+                                descricao: item.description
+                            }));
+
+                        if (encontros.length) {
+                            programacoesPorUnidade[id].encontros = encontros;
+                        }
+                    });
+                }
+
+                window.IpecSiteContent ? .renderHomeExtras(dados);
+                renderizarProgramacao();
+                prepararLogosDepartamentos();
+                prepararImagensBoletim();
+            } catch (erro) {
+                console.warn("Nao foi possivel carregar dados do Supabase.", erro);
+            }
+        }
+
+        function renderizarBoletim(boletins = boletinsPorUnidade[unidadeSelecionada()] || []) {
+            const trilho = document.getElementById("bulletinTrack");
+
+            if (!trilho) return;
+
+            if (boletins.length === 0) {
+                trilho.innerHTML = `
+                    <article class="bulletin-card">
+                        <div class="bulletin-fallback" style="display:flex">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <div class="bulletin-info">
+                            <span>Boletim</span>
+                            <h3>Sem avisos cadastrados</h3>
+                            <p>Em breve esta igreja terá novos avisos por aqui.</p>
+                        </div>
+                    </article>
+                `;
+                return;
+            }
+
+            trilho.innerHTML = boletins
+                .map((boletim) => `
+                    <article class="bulletin-card">
+                        <img class="bulletin-image" src="${escaparHtml(boletim.imagem || "img/boletim-01.png")}" alt="Cartaz de ${escaparHtml(boletim.titulo)}">
+                        <div class="bulletin-fallback">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <div class="bulletin-info">
+                            <span>${escaparHtml(boletim.data || "Boletim")}</span>
+                            <h3>${escaparHtml(boletim.titulo || "Evento IPEC")}</h3>
+                            <p>${escaparHtml(boletim.descricao || "")}</p>
+                        </div>
+                    </article>
+                `)
+                .join("");
+        }
+
+        function unidadeSelecionada() {
+            const seletor = document.getElementById("churchGlobalSelect");
+            return seletor ? .value || "santa-luzia";
+        }
+
+        function formatarDataEncontro(data) {
+            return new Intl.DateTimeFormat("pt-BR", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                hour: "2-digit",
+                minute: "2-digit"
+            }).format(data);
+        }
+
+        function proximoEncontro() {
+            const agora = new Date();
+
+            const unidade = programacoesPorUnidade[unidadeSelecionada()];
+
+            return unidade.encontros
+                .map((encontro) => {
+                    const data = new Date(agora);
+                    const diasAteEncontro = (encontro.dia - agora.getDay() + 7) % 7;
+
+                    data.setDate(agora.getDate() + diasAteEncontro);
+                    data.setHours(encontro.hora, encontro.minuto, 0, 0);
+
+                    if (data <= agora) {
+                        data.setDate(data.getDate() + 7);
+                    }
+
+                    return { ...encontro,
+                        data
+                    };
+                })
+                .sort((a, b) => a.data - b.data)[0];
+        }
+
+        function atualizarProximoEncontro() {
+            const encontro = proximoEncontro();
+            const unidade = programacoesPorUnidade[unidadeSelecionada()];
+            const titulo = document.getElementById("nextMeetingTitle");
+            const info = document.getElementById("nextMeetingInfo");
+
+            if (!titulo || !info) return;
+
+            titulo.textContent = encontro.titulo;
+            info.textContent = `${unidade.nome} - ${formatarDataEncontro(encontro.data)}. ${encontro.descricao}`;
+        }
+
+        function renderizarProgramacao() {
+            const unidade = programacoesPorUnidade[unidadeSelecionada()];
+            const grade = document.getElementById("scheduleGrid");
+            const nomeSelecionado = document.getElementById("selectedUnitName");
+            const seloProxima = document.getElementById("nearestUnitLabel");
+
+            if (!grade || !unidade) return;
+
+            if (nomeSelecionado) {
+                nomeSelecionado.textContent = unidade.nome;
+            }
+
+            if (seloProxima) {
+                seloProxima.textContent = unidadeSelecionada() === unidadeMaisProxima ? "IPEC mais proxima" : "";
+            }
+
+            grade.innerHTML = unidade.encontros
+                .map((encontro, index) => `
+                    <article class="schedule-card ${index === 0 ? "highlight" : ""}">
+                        <span>${encontro.diaTexto}</span>
+                        <h3>${encontro.titulo}</h3>
+                        <p>${encontro.descricao}</p>
+                        <strong>${encontro.horarioTexto}</strong>
+                    </article>
+                `)
+                .join("");
+
+            atualizarProximoEncontro();
+            renderizarBoletim();
+            prepararImagensBoletim();
+            destacarUnidadeSelecionada();
+        }
+
+        function destacarUnidadeSelecionada() {
+            document.querySelectorAll(".unit-card").forEach((card) => {
+                card.classList.toggle("selected", card.dataset.unidade === unidadeSelecionada());
+                card.classList.toggle("nearest", card.dataset.unidade === unidadeMaisProxima);
+            });
+        }
+
+        function distanciaEmKm(origem, destino) {
+            const raioTerra = 6371;
+            const grausParaRadianos = Math.PI / 180;
+            const lat1 = origem.latitude * grausParaRadianos;
+            const lat2 = destino.latitude * grausParaRadianos;
+            const deltaLat = (destino.latitude - origem.latitude) * grausParaRadianos;
+            const deltaLon = (destino.longitude - origem.longitude) * grausParaRadianos;
+            const a = Math.sin(deltaLat / 2) ** 2 +
+                Math.cos(lat1) * Math.cos(lat2) * Math.sin(deltaLon / 2) ** 2;
+
+            return raioTerra * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function selecionarUnidadeMaisProxima(posicao) {
+            const precisaoEmMetros = posicao.coords.accuracy || Infinity;
+            const status = document.getElementById("nearestStatus");
+
+            if (precisaoEmMetros > 5000) {
+                unidadeMaisProxima = "";
+                if (status) {
+                    status.textContent = "Localizacao imprecisa. Escolha sua unidade manualmente.";
+                    status.classList.remove("success");
+                }
+                renderizarProgramacao();
+                return;
+            }
+
+            const origem = {
+                latitude: posicao.coords.latitude,
+                longitude: posicao.coords.longitude
+            };
+
+            unidadeMaisProxima = Object.entries(programacoesPorUnidade)
+                .map(([id, unidade]) => ({
+                    id,
+                    distancia: distanciaEmKm(origem, unidade)
+                }))
+                .sort((a, b) => a.distancia - b.distancia)[0] ? .id || "";
+
+            const seletor = document.getElementById("churchGlobalSelect");
+
+            if (seletor && unidadeMaisProxima && !unidadeEscolhidaManualmente) {
+                seletor.value = unidadeMaisProxima;
+            }
+
+            if (status && unidadeMaisProxima) {
+                status.textContent = `${programacoesPorUnidade[unidadeMaisProxima].nome} - IPEC mais proxima`;
+                status.classList.add("success");
+            }
+
+            renderizarProgramacao();
+        }
+
+        function buscarUnidadeMaisProxima() {
+            const status = document.getElementById("nearestStatus");
+
+            if (!("geolocation" in navigator)) {
+                if (status) status.textContent = "Escolha sua unidade para personalizar o site.";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                selecionarUnidadeMaisProxima,
+                () => {
+                    if (status) status.textContent = "Escolha sua unidade para personalizar o site.";
+                    destacarUnidadeSelecionada();
+                }, {
+                    enableHighAccuracy: true,
+                    timeout: 6000,
+                    maximumAge: 600000
+                }
+            );
+        }
+
+        function prepararLogosDepartamentos() {
+            document.querySelectorAll(".ministry-logo").forEach((logo) => {
+                const placeholder = logo.nextElementSibling;
+
+                logo.addEventListener("error", () => {
+                    logo.style.display = "none";
+                    if (placeholder) placeholder.style.display = "flex";
+                });
+
+                logo.addEventListener("load", () => {
+                    if (logo.naturalWidth > 0 && placeholder) {
+                        placeholder.style.display = "none";
+                    }
+                });
+
+                if (logo.complete && logo.naturalWidth === 0) {
+                    logo.style.display = "none";
+                    if (placeholder) placeholder.style.display = "flex";
+                }
+            });
+        }
+
+        function prepararImagensBoletim() {
+            document.querySelectorAll(".bulletin-image").forEach((imagem) => {
+                const fallback = imagem.nextElementSibling;
+
+                imagem.addEventListener("error", () => {
+                    imagem.style.display = "none";
+                    if (fallback) fallback.style.display = "flex";
+                });
+
+                imagem.addEventListener("load", () => {
+                    if (imagem.naturalWidth > 0 && fallback) {
+                        fallback.style.display = "none";
+                    }
+                });
+
+                if (imagem.complete && imagem.naturalWidth === 0) {
+                    imagem.style.display = "none";
+                    if (fallback) fallback.style.display = "flex";
+                }
+            });
+        }
+
+        document
+            .getElementById("churchGlobalSelect") ?
+            .addEventListener("change", () => {
+                unidadeEscolhidaManualmente = unidadeSelecionada();
+                localStorage.setItem("ipec-unidade", unidadeEscolhidaManualmente);
+                renderizarProgramacao();
+            });
+
+        if (unidadeEscolhidaManualmente && programacoesPorUnidade[unidadeEscolhidaManualmente]) {
+            const seletor = document.getElementById("churchGlobalSelect");
+            if (seletor) seletor.value = unidadeEscolhidaManualmente;
+        }
+
+        aplicarDadosDoPainel();
+        renderizarProgramacao();
+        carregarDadosDoSupabase();
+        buscarUnidadeMaisProxima();
+        prepararLogosDepartamentos();
+        prepararImagensBoletim();
+    </script>
+</body>
+
+</html>
