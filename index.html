@@ -966,13 +966,15 @@
             });
         }
 
-        document
-            .getElementById("churchGlobalSelect") ?
-            .addEventListener("change", () => {
-                unidadeEscolhidaManualmente = unidadeSelecionada();
-                localStorage.setItem("ipec-unidade", unidadeEscolhidaManualmente);
-                renderizarProgramacao();
-            });
+        const seletorGlobal = document.getElementById("churchGlobalSelect");
+
+if (seletorGlobal) {
+    seletorGlobal.addEventListener("change", () => {
+        unidadeEscolhidaManualmente = unidadeSelecionada();
+        localStorage.setItem("ipec-unidade", unidadeEscolhidaManualmente);
+        renderizarProgramacao();
+    });
+}
 
         if (unidadeEscolhidaManualmente && programacoesPorUnidade[unidadeEscolhidaManualmente]) {
             const seletor = document.getElementById("churchGlobalSelect");
